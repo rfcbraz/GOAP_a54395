@@ -34,14 +34,14 @@ public class WorldStates
         if (states.ContainsKey(key))
         {
             states[key] += value;
-        if (states[key] <= 0)
+            if (states[key] <= 0)
             {
-                states.Remove(key);
+                removeState(key);
             }
-            else
-            {
-                states.Add(key, value);
-            }
+        }
+        else
+        {
+            states.Add(key, value);
         }
     }
 
