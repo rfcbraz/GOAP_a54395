@@ -7,7 +7,6 @@ public class Spawn : MonoBehaviour
     public GameObject patientPrefab;
     public int numPatients;
 
-    // Start is called before the first frame update
     void Start()
     {
         for (int i = 0; i < numPatients; i++)
@@ -24,7 +23,6 @@ public class Spawn : MonoBehaviour
         Invoke("SpawnPatient", Random.Range(2, 10));
     }
 
-    // Update is called once per frame
     void Update()
     {
 

@@ -34,7 +34,6 @@ public class GAgent : MonoBehaviour
     public GAction currentAction;
     SubGoal currentGoal;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
         GAction[] acts = this.GetComponents<GAction>();
@@ -44,7 +43,6 @@ public class GAgent : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     bool invoked = false;
     void CompleteAction()
 
@@ -58,7 +56,7 @@ public class GAgent : MonoBehaviour
         if(currentAction != null && currentAction.running)
         {
             float distanceToTarget = Vector3.Distance(currentAction.target.transform.position, this.transform.position);
-            if (currentAction.agent.hasPath && distanceToTarget < 2f)//currentAction.agent.remainingDistance < 0.5f)
+            if (currentAction.agent.hasPath && distanceToTarget < 2f)
             {
                 Debug.Log("Distance to Goal: " + currentAction.agent.remainingDistance);
                 if (!invoked)
@@ -77,7 +75,7 @@ public class GAgent : MonoBehaviour
 
             foreach (KeyValuePair<SubGoal, int> sg in sortedGoals)
             {
-                actionQueue = planner.plan(actions, sg.Key.sgoals, null);
+                actionQueue = planner.plan(actions, sg.Key.sgoals, beliefs);
                 if (actionQueue != null)
                 {
                     currentGoal = sg.Key;

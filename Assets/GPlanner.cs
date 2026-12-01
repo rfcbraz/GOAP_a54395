@@ -17,12 +17,24 @@ public class Node
         this.state = new Dictionary<string, int>(allStates);
         this.action = action;
     }
+
+    public Node(Node parent, float cost, Dictionary<string, int> allStates, Dictionary<string, int> beliefstates, GAction action)
+    {
+        this.parent = parent;
+        this.cost = cost;
+        this.state = new Dictionary<string, int>(allStates);
+        foreach (KeyValuePair<string, int> b in beliefstates)
+            if (!this.state.ContainsKey(b.Key))
+                this.state.Add(b.Key, b.Value);
+
+        this.action = action;
+    }
 }
 
 public class GPlanner
 {
     
-    public Queue<GAction> plan(List<GAction> actions, Dictionary<string, int> goal, WorldStates states)
+    public Queue<GAction> plan(List<GAction> actions, Dictionary<string, int> goal, WorldStates beliefstates)
     {
         List<GAction> usableActions = new List<GAction>();
         foreach (GAction a in actions)
@@ -31,7 +43,7 @@ public class GPlanner
                 usableActions.Add(a);
         }
         List<Node> leaves = new List<Node>();
-        Node start = new Node(null, 0, GWorld.Instance.GetWorld().states, null);
+        Node start = new Node(null, 0, GWorld.Instance.GetWorld().GetStates(), beliefstates.GetStates(), null);
 
         bool success = BuildGraph(start, leaves, usableActions, goal);
 
