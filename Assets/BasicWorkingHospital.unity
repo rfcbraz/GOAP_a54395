@@ -507,7 +507,7 @@ MonoBehaviour:
   actionName: GetPatient
   cost: 1
   target: {fileID: 0}
-  targetTag: WaitingArea
+  targetTag: 
   duration: 0
   preConditions:
   - key: Waiting
