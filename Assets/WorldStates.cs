@@ -7,7 +7,7 @@ using System.Collections.Generic;
 public class WorldState
 {
     public string key;
-    public bool value;
+    public int value;
 }
 
 
